@@ -3006,7 +3006,7 @@ def create_app():
                 with gr.Row(visible=True) as row_vip_input:
                     vip_image_input = gr.Image(value=None, label="Image", show_label=False, type="filepath")
         
-                    vip_image_input_path = gr.Textbox(visible=True)
+                    vip_image_input_path = gr.Textbox(visible=False)
 
                 with gr.Row(visible=False) as row_vip_out:
                     vip_output = gr.Image(value=None, label="Image", show_label=False)
@@ -3040,16 +3040,7 @@ def create_app():
                 with gr.Row(visible=False) as row_vip_settings_point:
                     with gr.Accordion("Pointillismus", open=True):
                         vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Color")
-                        
-                with gr.Row(visible=False) as row_vip_settings:
-                    with gr.Accordion(("Einstellungen"), open=False, visible=True) as acc_vip_settings:
-                        vip_model=gr.Dropdown([
-                            "amirgame197/Image-to-Drawing"
-                        ], label="Modell Name", info="Wähle ein AI Model aus")
-                        vip_ver_text = gr.Textbox(visible=True)
-                        vip_ver=gr.Radio(["Simple Lines", "Complex Lines"], value="Complex Lines", label="Select version")
-            
-            
+
             
         
             
