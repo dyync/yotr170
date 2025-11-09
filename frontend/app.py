@@ -989,11 +989,11 @@ def vip_settings_change(req_settings,req_input_path,req_vip_cv2_oil_pinsel,req_v
     
     if req_settings == "Bleistift":
         res_output,res_text = vip_generate_bleistift(req_input_path,req_vip_cv2_bleistift_pinsel)
-        return ['bleistift', gr.update(visible=False), gr.update(visible=True), gr.update(visible=False), gr.update(visible=False), f'{res_output}', f'{res_text}']
+        return ['bleistift', gr.update(visible=False), gr.update(visible=False), gr.update(visible=True), gr.update(visible=False), f'{res_output}', f'{res_text}']
     
     if req_settings == "Pointillismus":
         res_output,res_text = vip_generate_point(req_input_path,req_vip_cv2_point_color)
-        return ['point', gr.update(visible=False), gr.update(visible=True), gr.update(visible=False), gr.update(visible=False), f'{res_output}', f'{res_text}']
+        return ['point', gr.update(visible=False), gr.update(visible=False), gr.update(visible=False), gr.update(visible=True), f'{res_output}', f'{res_text}']
     
     
     return ['oil', gr.update(visible=True), gr.update(visible=False), gr.update(visible=False), gr.update(visible=False), f'{res_output}', f'{res_text}']
@@ -3020,13 +3020,13 @@ def create_app():
                     btn_vip_generate_point = gr.Button("POINT ERSTELLEN", variant="primary")
 
                 with gr.Row(visible=True) as row_vip_settings:
-                    vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], label="Stil")
-                    vip_settings_text = gr.Textbox(value="",visible=True)
+                    vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], value="Ölgemälde", label="Stil")
+                    vip_settings_text = gr.Textbox(value="",visible=False)
                     
                 with gr.Row(visible=False) as row_vip_settings_oil:
                     with gr.Accordion("Oil", open=True):
-                        vip_cv2_oil_pinsel = gr.Slider(3, 15, value=7, step=1, label="Pinselgröße")
-                        vip_cv2_oil_radius = gr.Slider(5, 50, value=15, step=1, label="Pixel Radius")
+                        vip_cv2_oil_pinsel = gr.Slider(3, 15, value=10, step=1, label="Pinselgröße")
+                        vip_cv2_oil_radius = gr.Slider(5, 50, value=25, step=1, label="Pixel Radius")
                         
                 with gr.Row(visible=False) as row_vip_settings_aquarell:
                     with gr.Accordion("Aquarell", open=True):
@@ -3061,6 +3061,10 @@ def create_app():
                 get_vip_image_path,
                 vip_image_input,
                 vip_image_input_path
+            ).then(
+                vip_generate_oil,
+                [vip_image_input_path,vip_cv2_oil_pinsel,vip_cv2_oil_radius],
+                [vip_output,vip_output_text]
             )
             
             vip_settings_radio.change(
