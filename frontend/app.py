@@ -3019,30 +3019,29 @@ def create_app():
                     btn_vip_generate_bleistift = gr.Button("BLEISTIFT ERSTELLEN", variant="primary")
                     btn_vip_generate_point = gr.Button("POINT ERSTELLEN", variant="primary")
 
-                with gr.Row(visible=False) as row_vip_settings:
-                    vip_settings_dropdown=gr.Dropdown(defaults_frontend['vip_models'], label="Stil", visible=False)
+                with gr.Row(visible=True) as row_vip_settings:
                     vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], label="Stil")
                     vip_settings_text = gr.Textbox(value="",visible=True)
                     
-                with gr.Row(visible=True) as row_vip_settings_oil:
+                with gr.Row(visible=False) as row_vip_settings_oil:
                     with gr.Accordion("Oil", open=True):
                         vip_cv2_oil_pinsel = gr.Slider(3, 15, value=7, step=1, label="Pinselgröße")
                         vip_cv2_oil_radius = gr.Slider(5, 50, value=15, step=1, label="Pixel Radius")
                         
-                with gr.Row(visible=True) as row_vip_settings_aquarell:
+                with gr.Row(visible=False) as row_vip_settings_aquarell:
                     with gr.Accordion("Aquarell", open=True):
                         vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel")
                         vip_cv2_aquarell_radius = gr.Slider(0, 1, value=0.6, step=0.1, label="Radius")
                                                 
-                with gr.Row(visible=True) as row_vip_settings_bleistift:
+                with gr.Row(visible=False) as row_vip_settings_bleistift:
                     with gr.Accordion("Bleistift", open=True):
                         vip_cv2_bleistift_pinsel = gr.Slider(5, 50, value=15, step=5, label="Pinsel")
                                                 
-                with gr.Row(visible=True) as row_vip_settings_point:
+                with gr.Row(visible=False) as row_vip_settings_point:
                     with gr.Accordion("Pointillismus", open=True):
                         vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Color")
                         
-                with gr.Row(visible=True) as row_vip_settings:
+                with gr.Row(visible=False) as row_vip_settings:
                     with gr.Accordion(("Einstellungen"), open=False, visible=True) as acc_vip_settings:
                         vip_model=gr.Dropdown([
                             "amirgame197/Image-to-Drawing"
